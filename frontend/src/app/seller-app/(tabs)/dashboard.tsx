@@ -29,26 +29,34 @@ export default function SellerDashboard() {
 
   return (
     <ScreenWrapper>
-      <ScrollView contentContainerStyle={{ padding: 24, flexGrow: 1 }}>
+      <ScrollView contentContainerStyle={{ padding: 24, paddingBottom: 110, flexGrow: 1 }} showsVerticalScrollIndicator={false}>
         
+        {/* Header */}
         <View className="mb-6 flex-row items-center justify-between">
-          <Text className="text-2xl font-bold text-gray-900 dark:text-white">Seller Hub</Text>
-          <TouchableOpacity onPress={handleSignOut} className="p-2">
-            <Feather name="log-out" size={20} color="#EF4444" />
+          <Text className="text-3xl font-black text-text-light dark:text-text-dark tracking-tight">Seller Hub 🌿</Text>
+          <TouchableOpacity 
+            onPress={handleSignOut} 
+            className="w-10 h-10 bg-red-500/10 border border-red-500/20 rounded-xl items-center justify-center"
+          >
+            <Feather name="log-out" size={18} color="#EF4444" />
           </TouchableOpacity>
         </View>
 
         {sellerProfile && (
-          <View className="bg-primary/10 p-6 rounded-3xl mb-8 border border-primary/20">
-            <Text className="text-gray-600 dark:text-gray-400 mb-1">Welcome back,</Text>
-            <Text className="text-2xl font-bold text-primary-dark">{sellerProfile.shop_name}</Text>
+          <View className="bg-gradient-to-tr from-teal-400 via-teal-500 to-teal-600 p-6 rounded-3xl mb-8 shadow-sm relative overflow-hidden">
+            <View className="absolute right-[-15] bottom-[-20] opacity-10">
+              <Feather name="shopping-bag" size={110} color="white" />
+            </View>
+            <Text className="text-white/80 text-xs font-bold uppercase tracking-wider mb-1">Eco-Merchant Store</Text>
+            <Text className="text-2xl font-black text-white leading-tight">{sellerProfile.shop_name}</Text>
           </View>
         )}
 
-        <Text className="text-xl font-bold text-gray-900 dark:text-white mb-4">Recent Orders</Text>
-        <View className="bg-white dark:bg-surface-dark p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm items-center justify-center h-48 mb-8">
-           <Feather name="inbox" size={32} color="#CBD5E1" className="mb-3" />
-           <Text className="text-gray-500">No recent orders yet.</Text>
+        <Text className="text-lg font-black text-text-light dark:text-text-dark mb-4 uppercase tracking-wider text-[11px] opacity-80">Recent Orders</Text>
+        <View className="bg-white dark:bg-surface-dark p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm shadow-gray-100 dark:shadow-none items-center justify-center h-48 mb-8">
+           <Feather name="inbox" size={32} color="#CBD5E1" className="mb-3 opacity-60" />
+           <Text className="text-gray-500 dark:text-gray-400 font-semibold text-sm">No recent orders yet.</Text>
+           <Text className="text-gray-400 dark:text-gray-550 text-xs mt-1">Orders will appear here as users redeem coins.</Text>
         </View>
 
       </ScrollView>

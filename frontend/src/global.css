@@ -1,3 +1,291 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  }
+}
+
+/* Beautiful custom styles for web */
+.glass-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.4) 100%);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 32px 0 rgba(16, 185, 129, 0.1);
+}
+
+.dark .glass-panel {
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.45) 0%, rgba(2, 44, 34, 0.65) 100%) !important;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(16, 185, 129, 0.25) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass-panel {
+    background: linear-gradient(135deg, rgba(6, 78, 59, 0.45) 0%, rgba(2, 44, 34, 0.65) 100%) !important;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(16, 185, 129, 0.25) !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+  }
+}
+
+
+/* Elegant glowing transitions */
+.transition-all-custom {
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Mesh Background styles */
+.mesh-glow-1 {
+  background-color: #F8FAF8;
+  background-image: 
+    radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.15) 0%, transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(132, 204, 22, 0.12) 0%, transparent 60%),
+    radial-gradient(circle at 50% 50%, rgba(52, 211, 153, 0.08) 0%, transparent 75%);
+}
+
+.mesh-glow-dark {
+  background-color: #022C22;
+  background-image: 
+    radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.25) 0%, transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(132, 204, 22, 0.2) 0%, transparent 60%),
+    radial-gradient(circle at 50% 50%, rgba(52, 211, 153, 0.1) 0%, transparent 75%);
+}
+
+/* Custom shadow styles */
+.shadow-premium {
+  box-shadow: 0 10px 30px -10px rgba(4, 120, 87, 0.08),
+              0 1px 3px rgba(4, 120, 87, 0.03);
+}
+
+.dark .shadow-premium {
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3),
+              0 1px 3px rgba(0, 0, 0, 0.15) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .shadow-premium {
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3),
+                0 1px 3px rgba(0, 0, 0, 0.15) !important;
+  }
+}
+
+
+.shadow-glow-amethyst {
+  box-shadow: 0 8px 24px -6px rgba(16, 185, 129, 0.4);
+}
+
+.shadow-glow-emerald {
+  box-shadow: 0 8px 24px -6px rgba(132, 204, 22, 0.4);
+}
+
+.shadow-glow-gold {
+  box-shadow: 0 8px 24px -6px rgba(245, 158, 11, 0.35);
+}
+
+/* 3D Perspective Card Tilt Effect */
+.perspective-container {
+  perspective: 1000px;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card-3d:hover {
+  transform: translateY(-8px) rotateX(4deg) rotateY(-4deg) translateZ(15px);
+  box-shadow: 0 25px 50px -12px rgba(16, 185, 129, 0.35),
+              0 0 20px rgba(16, 185, 129, 0.15);
+}
+
+.card-3d-emerald {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card-3d-emerald:hover {
+  transform: translateY(-8px) rotateX(4deg) rotateY(-4deg) translateZ(15px);
+  box-shadow: 0 25px 50px -12px rgba(132, 204, 22, 0.35),
+              0 0 20px rgba(132, 204, 22, 0.15);
+}
+
+.card-3d-gold {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card-3d-gold:hover {
+  transform: translateY(-8px) rotateX(4deg) rotateY(-4deg) translateZ(15px);
+  box-shadow: 0 25px 50px -12px rgba(245, 158, 11, 0.4),
+              0 0 20px rgba(245, 158, 11, 0.2);
+}
+
+.translate-z-10 {
+  transform: translateZ(10px);
+}
+
+/* ============================================
+   PREMIUM INTERACTIVE EFFECTS
+   ============================================ */
+
+/* 1. Shimmer Skeleton — animated loading placeholder */
+@keyframes shimmer-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.shimmer-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgba(16,185,129,0.06) 0%, rgba(16,185,129,0.12) 50%, rgba(16,185,129,0.06) 100%);
+  border-radius: 12px;
+}
+
+.shimmer-skeleton::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(16,185,129,0.15) 40%,
+    rgba(255,255,255,0.25) 50%,
+    rgba(16,185,129,0.15) 60%,
+    transparent 100%
+  );
+  animation: shimmer-sweep 1.8s ease-in-out infinite;
+}
+
+.dark .shimmer-skeleton {
+  background: linear-gradient(90deg, rgba(16,185,129,0.08) 0%, rgba(16,185,129,0.16) 50%, rgba(16,185,129,0.08) 100%) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .shimmer-skeleton {
+    background: linear-gradient(90deg, rgba(16,185,129,0.08) 0%, rgba(16,185,129,0.16) 50%, rgba(16,185,129,0.08) 100%) !important;
+  }
+}
+
+
+/* 2. Float Animation — gentle up/down bob */
+@keyframes float-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.float-gentle {
+  animation: float-bob 3s ease-in-out infinite;
+}
+
+.float-gentle-slow {
+  animation: float-bob 4.5s ease-in-out infinite;
+}
+
+/* 3. Liquid Fill Button — bubble wipe from bottom on hover */
+.liquid-fill-btn {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.4s ease, transform 0.3s ease;
+}
+
+.liquid-fill-btn::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(255,255,255,0.15);
+  border-radius: inherit;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: -1;
+}
+
+.liquid-fill-btn:hover::before {
+  transform: scaleY(1);
+}
+
+.liquid-fill-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* 4. Slide-in List Item — translateX shift on hover */
+.slide-in-item {
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), 
+              background-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.slide-in-item:hover {
+  transform: translateX(8px);
+  background-color: rgba(16, 185, 129, 0.03);
+}
+
+/* 5. Ripple Click — Material ink ripple */
+.ripple-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-container::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  background: radial-gradient(circle, rgba(16,185,129,0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: width 0.5s ease, height 0.5s ease, opacity 0.5s ease;
+}
+
+.ripple-container:active::after {
+  width: 300px; height: 300px;
+  opacity: 1;
+  transition: width 0s, height 0s, opacity 0s;
+}
+
+/* 6. Cursor Trail Dot */
+@keyframes trail-fade {
+  0% { opacity: 0.6; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.3); }
+}
+
+.cursor-trail-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16,185,129,0.6) 0%, rgba(132,204,22,0.3) 100%);
+  pointer-events: none;
+  animation: trail-fade 0.7s ease-out forwards;
+  z-index: 9999;
+}
+
+/* 7. Pulse glow for spotlight effect */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+}
+
+.spotlight-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* 8. Scale-in entrance for cards */
+@keyframes scale-in {
+  0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}

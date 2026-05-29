@@ -57,7 +57,6 @@ export default function AiChat() {
     try {
       const backendUrl = process.env.EXPO_PUBLIC_BACKEND_URL || 'http://localhost:5000';
       
-      // We pass the conversation context to the server
       const chatHistory = messages
         .concat(userMessage)
         .map(msg => ({
@@ -95,27 +94,27 @@ export default function AiChat() {
   };
 
   return (
-    <ScreenWrapper>
+    <ScreenWrapper className="bg-background-light dark:bg-background-dark mesh-glow-1 dark:mesh-glow-dark">
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         className="flex-1"
         keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
       >
         {/* Header */}
-        <View className="px-6 py-4 flex-row items-center border-b border-gray-100 dark:border-gray-800 bg-white dark:bg-background-dark">
+        <View className="px-6 py-5 flex-row items-center border-b border-white/20 dark:border-white/5 bg-white/70 dark:bg-surface-dark/70 glass-panel z-50">
           <TouchableOpacity onPress={() => router.back()} className="mr-4">
-            <Feather name="arrow-left" size={24} color="#64748B" />
+            <Feather name="arrow-left" size={22} color="#0D9488" />
           </TouchableOpacity>
           
-          <View className="w-10 h-10 bg-primary/20 rounded-full items-center justify-center mr-3">
-            <Feather name="message-circle" size={22} color="#2DD4BF" />
+          <View className="w-10 h-10 bg-primary/10 rounded-2xl items-center justify-center mr-3.5 border border-primary/20 shadow-sm">
+            <Feather name="smile" size={20} color="#0D9488" />
           </View>
           
           <View className="flex-1">
-            <Text className="text-lg font-bold text-text-light dark:text-text-dark">Mindy</Text>
+            <Text className="text-lg font-black text-text-light dark:text-text-dark tracking-tight">Mindy 🌿</Text>
             <View className="flex-row items-center mt-0.5">
-              <View className="w-2 h-2 rounded-full bg-green-500 mr-1.5" />
-              <Text className="text-gray-400 text-xs font-medium">Companion AI</Text>
+              <View className="w-2 h-2 rounded-full bg-green-500 mr-1.5 border border-white dark:border-surface-dark shadow-sm animate-pulse" />
+              <Text className="text-gray-400 dark:text-gray-500 text-[10px] font-black uppercase tracking-wider">Companion AI</Text>
             </View>
           </View>
         </View>
@@ -123,8 +122,9 @@ export default function AiChat() {
         {/* Message List */}
         <ScrollView
           ref={scrollViewRef}
-          className="flex-1 bg-gray-50/50 dark:bg-background-dark/20 px-6 py-4"
-          contentContainerStyle={{ paddingBottom: 20 }}
+          className="flex-1 bg-gray-50/10 dark:bg-slate-950/10 px-6 py-5"
+          contentContainerStyle={{ paddingBottom: 30 }}
+          showsVerticalScrollIndicator={false}
         >
           {messages.map((msg) => {
             const isUser = msg.role === 'user';
@@ -134,27 +134,20 @@ export default function AiChat() {
                 className={`flex-row mb-4 ${isUser ? 'justify-end' : 'justify-start'}`}
               >
                 {!isUser && (
-                  <View className="w-8 h-8 bg-primary/20 rounded-full items-center justify-center mr-2 self-end">
-                    <Feather name="smile" size={16} color="#2DD4BF" />
+                  <View className="w-8 h-8 bg-primary/10 rounded-xl items-center justify-center mr-2.5 self-end border border-primary/25 shadow-sm">
+                    <Feather name="smile" size={14} color="#10B981" />
                   </View>
                 )}
                 
                 <View
-                  className={`max-w-[75%] p-4 rounded-3xl ${
+                  className={`max-w-[78%] p-4.5 rounded-[24px] ${
                     isUser
-                      ? 'bg-primary rounded-tr-none'
-                      : 'bg-white dark:bg-surface-dark rounded-tl-none border border-gray-100 dark:border-gray-800'
+                      ? 'bg-gradient-to-tr from-primary-dark to-primary rounded-tr-none shadow-glow-amethyst'
+                      : 'bg-white/70 dark:bg-surface-dark/70 glass-panel rounded-tl-none border border-white/50 dark:border-white/5 shadow-premium'
                   }`}
-                  style={{
-                    shadowColor: '#000',
-                    shadowOffset: { width: 0, height: 1 },
-                    shadowOpacity: 0.05,
-                    shadowRadius: 2,
-                    elevation: 1,
-                  }}
                 >
                   <Text
-                    className={`text-base leading-relaxed ${
+                    className={`text-[15px] font-semibold leading-relaxed ${
                       isUser ? 'text-white' : 'text-text-light dark:text-text-dark'
                     }`}
                   >
@@ -162,8 +155,8 @@ export default function AiChat() {
                   </Text>
                   
                   <Text
-                    className={`text-[9px] mt-1.5 text-right ${
-                      isUser ? 'text-white/60' : 'text-gray-400'
+                    className={`text-[9px] font-black mt-1.5 text-right ${
+                      isUser ? 'text-white/60' : 'text-gray-400 dark:text-gray-500'
                     }`}
                   >
                     {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
@@ -175,19 +168,25 @@ export default function AiChat() {
           
           {sending && (
             <View className="flex-row mb-4 justify-start">
-              <View className="w-8 h-8 bg-primary/20 rounded-full items-center justify-center mr-2 self-end">
-                <Feather name="smile" size={16} color="#2DD4BF" />
+              <View className="w-8 h-8 bg-primary/10 rounded-xl items-center justify-center mr-2.5 self-end border border-primary/25 shadow-sm">
+                <Feather name="smile" size={14} color="#10B981" />
               </View>
-              <View className="bg-white dark:bg-surface-dark p-4 rounded-3xl rounded-tl-none border border-gray-100 dark:border-gray-800 flex-row items-center justify-center">
-                <ActivityIndicator size="small" color="#2DD4BF" className="mr-2" />
-                <Text className="text-gray-400 text-sm">Mindy is typing...</Text>
+              <View className="bg-white/70 dark:bg-surface-dark/70 glass-panel p-4 rounded-[24px] rounded-tl-none border border-white/50 dark:border-white/5 flex-row items-center justify-center shadow-premium">
+                <ActivityIndicator size="small" color="#10B981" className="mr-2" />
+                <Text className="text-gray-400 dark:text-gray-500 text-xs font-black">Mindy is thinking...</Text>
               </View>
             </View>
           )}
         </ScrollView>
 
         {/* Input Bar */}
-        <View className="px-6 py-4 bg-white dark:bg-background-dark border-t border-gray-100 dark:border-gray-800 flex-row items-center">
+        <View 
+          className="px-6 py-4 bg-white/70 dark:bg-[#120E2B]/70 glass-panel border-t border-white/30 dark:border-white/5 flex-row items-center z-50"
+          style={Platform.OS === 'web' ? {
+            backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)'
+          } as any : {}}
+        >
           <TextInput
             placeholder="Type a supportive chat..."
             placeholderTextColor="#94A3B8"
@@ -195,20 +194,20 @@ export default function AiChat() {
             onChangeText={setInputText}
             onSubmitEditing={handleSend}
             multiline
-            maxHeight={100}
-            className="flex-1 bg-gray-50 dark:bg-surface-dark border border-gray-100 dark:border-gray-800 rounded-2xl px-4 py-3 text-text-light dark:text-text-dark text-base mr-3"
+            style={{ maxHeight: 100 }}
+            className="flex-1 bg-white/80 dark:bg-surface-dark/80 border border-white/40 dark:border-white/5 rounded-2xl px-4 py-3.5 text-text-light dark:text-text-dark text-base mr-3 shadow-sm font-semibold"
           />
           
           <TouchableOpacity
             onPress={handleSend}
             disabled={!inputText.trim() || sending}
             className={`w-12 h-12 rounded-2xl items-center justify-center ${
-              inputText.trim() && !sending ? 'bg-primary' : 'bg-gray-100 dark:bg-surface-dark'
+              inputText.trim() && !sending ? 'bg-primary shadow-glow-teal' : 'bg-gray-150 dark:bg-surface-dark opacity-60'
             }`}
           >
             <Feather
               name="send"
-              size={20}
+              size={18}
               color={inputText.trim() && !sending ? 'white' : '#94A3B8'}
             />
           </TouchableOpacity>

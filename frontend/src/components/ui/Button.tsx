@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { TouchableOpacity, Text, ActivityIndicator, Animated, TouchableOpacityProps, AccessibilityProps } from 'react-native';
+import { TouchableOpacity, Text, ActivityIndicator, Animated, TouchableOpacityProps, AccessibilityProps, Platform } from 'react-native';
 
 interface ButtonProps extends TouchableOpacityProps, AccessibilityProps {
   title: string;
@@ -57,18 +57,21 @@ export function Button({
 
   const isDisabled = disabled || isLoading;
 
+  // Add ripple-container class on web for Material Design ink ripple
+  const rippleClass = Platform.OS === 'web' ? 'ripple-container' : '';
+
   return (
     <Animated.View style={{ transform: [{ scale }] }} accessibilityRole="button" accessible={true} accessibilityLabel={accessibilityLabel || title}>
       <TouchableOpacity
         activeOpacity={0.9}
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
-        className={`h-14 rounded-2xl flex-row items-center justify-center px-6 ${bgClass} ${isDisabled ? 'opacity-70' : 'opacity-100'} ${className}`}
+        className={`h-14 rounded-2xl flex-row items-center justify-center px-6 ${bgClass} ${isDisabled ? 'opacity-70' : 'opacity-100'} ${rippleClass} ${className}`}
         disabled={isDisabled}
         {...props}
       >
         {isLoading ? (
-          <ActivityIndicator color={variant === 'outline' || variant === 'ghost' ? '#2DD4BF' : '#FFF'} />
+          <ActivityIndicator color={variant === 'outline' || variant === 'ghost' ? '#10B981' : '#FFF'} />
         ) : (
           <Text className={`font-semibold text-lg ${textClass}`}>{title}</Text>
         )}

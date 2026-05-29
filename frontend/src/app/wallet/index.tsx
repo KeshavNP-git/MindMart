@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { ScreenWrapper } from '../../components/ui/ScreenWrapper';
@@ -38,48 +38,78 @@ export default function WalletDashboard() {
   };
 
   return (
-    <ScreenWrapper>
-      <ScrollView contentContainerStyle={{ padding: 24 }}>
+    <ScreenWrapper className="bg-background-light dark:bg-background-dark mesh-glow-1 dark:mesh-glow-dark">
+      <ScrollView 
+        contentContainerStyle={{ padding: 24, paddingBottom: 110 }}
+        showsVerticalScrollIndicator={false}
+      >
         
+        {/* Header */}
         <View className="mb-6 flex-row items-center">
-          <TouchableOpacity onPress={() => router.back()} className="mr-4">
-            <Feather name="arrow-left" size={24} color="#64748B" />
+          <TouchableOpacity 
+            onPress={() => router.back()} 
+            className="w-11 h-11 bg-white/70 dark:bg-surface-dark/70 border border-white/50 dark:border-white/5 rounded-2xl items-center justify-center shadow-premium hover:scale-105 transition-all-custom"
+          >
+            <Feather name="arrow-left" size={18} color="#10B981" />
           </TouchableOpacity>
-          <Text className="text-2xl font-bold text-text-light dark:text-text-dark">Wallet</Text>
+          <Text className="text-2xl font-black text-text-light dark:text-text-dark tracking-tight ml-4">My Wallet 🪙</Text>
         </View>
 
         {/* Balance Card */}
-        <View className="bg-gradient-to-r from-primary to-secondary p-8 rounded-3xl mb-8 shadow-sm">
-          <Text className="text-white/80 font-medium mb-2">Available MindCoins</Text>
-          <View className="flex-row items-center">
-            <View className="w-8 h-8 rounded-full bg-amber-400 mr-3 items-center justify-center border-2 border-white/20">
-              <Text className="text-sm font-bold text-white">M</Text>
+        <View className="bg-gradient-to-tr from-primary to-secondary p-8 rounded-[36px] mb-8 shadow-glow-amethyst relative overflow-hidden h-52 justify-between border border-white/20">
+          <View className="absolute right-[-20] top-[-20] w-36 h-36 rounded-full bg-white/10" />
+          <View className="absolute left-[-20] bottom-[-20] w-24 h-24 rounded-full bg-white/5" />
+          
+          <View className="flex-row justify-between items-start">
+            <View>
+              <Text className="text-white/85 text-[9px] font-black uppercase tracking-widest">MindMart Ecosystem</Text>
+              <Text className="text-white font-black text-base mt-0.5">Wellness Balance Card</Text>
             </View>
-            <Text className="text-5xl font-bold text-white">{balance}</Text>
+            <View className="w-12 h-6 bg-white/20 rounded-md border border-white/10 items-center justify-center">
+              <Text className="text-white font-black text-[9px] tracking-widest uppercase">MEMBER</Text>
+            </View>
+          </View>
+
+          <View className="flex-row items-baseline mt-4">
+            <View className="w-9 h-9 rounded-full bg-amber-400 mr-3.5 items-center justify-center shadow-premium border border-white/25">
+              <Text className="text-base font-black text-white">M</Text>
+            </View>
+            <Text className="text-5xl font-black text-white tracking-tight">{balance}</Text>
+            <Text className="text-white/90 text-sm font-black ml-2">Coins</Text>
           </View>
         </View>
 
-        <Text className="text-xl font-bold text-text-light dark:text-text-dark mb-4">Transaction History</Text>
+        <Text className="text-lg font-black text-text-light dark:text-text-dark mb-4 uppercase tracking-widest text-[10px] opacity-60">Transaction History</Text>
         
-        {transactions.map((tx) => (
-          <View key={tx.id} className="bg-white dark:bg-surface-dark p-4 rounded-2xl mb-3 flex-row items-center justify-between border border-gray-100 dark:border-gray-800">
-            <View className="flex-row items-center flex-1 pr-4">
-              <View className={`w-10 h-10 rounded-full items-center justify-center mr-3 ${tx.transaction_type === 'earned' ? 'bg-green-100 dark:bg-green-900/30' : 'bg-red-100 dark:bg-red-900/30'}`}>
-                <Feather name={tx.transaction_type === 'earned' ? 'arrow-down-left' : 'arrow-up-right'} size={20} color={tx.transaction_type === 'earned' ? '#10B981' : '#EF4444'} />
+        {transactions.map((tx, idx) => {
+          const isEarned = tx.transaction_type === 'earned';
+          return (
+            <View key={tx.id || idx} className="bg-white/70 dark:bg-surface-dark/70 glass-panel p-4.5 rounded-[28px] mb-3 flex-row items-center justify-between border border-white/50 dark:border-white/5 shadow-premium hover:scale-[1.01] transition-all-custom">
+              <View className="flex-row items-center flex-1 pr-4">
+                <View className={`w-10 h-10 rounded-2xl items-center justify-center mr-3.5 border ${isEarned ? 'bg-secondary/10 border-secondary/15' : 'bg-red-500/10 border-red-500/15'}`}>
+                  <Feather name={isEarned ? 'arrow-down-left' : 'arrow-up-right'} size={18} color={isEarned ? '#84CC16' : '#EF4444'} />
+                </View>
+                <View className="flex-1">
+                  <Text className="font-extrabold text-text-light dark:text-text-dark text-sm leading-relaxed" numberOfLines={1}>
+                    {tx.description || (isEarned ? 'Reward Transaction' : 'Store Redemption')}
+                  </Text>
+                  <Text className="text-xs text-gray-400 dark:text-gray-500 font-bold mt-1">
+                    {new Date(tx.created_at).toLocaleDateString([], { month: 'short', day: 'numeric' })}
+                  </Text>
+                </View>
               </View>
-              <View>
-                <Text className="font-bold text-text-light dark:text-text-dark">{tx.description || (tx.transaction_type === 'earned' ? 'Reward' : 'Purchase')}</Text>
-                <Text className="text-xs text-gray-400">{new Date(tx.created_at).toLocaleDateString()}</Text>
-              </View>
+              <Text className={`font-black text-base ${isEarned ? 'text-secondary' : 'text-red-500'}`}>
+                {isEarned ? '+' : '-'}{tx.amount} M
+              </Text>
             </View>
-            <Text className={`font-bold text-lg ${tx.transaction_type === 'earned' ? 'text-green-500' : 'text-red-500'}`}>
-              {tx.transaction_type === 'earned' ? '+' : '-'}{tx.amount}
-            </Text>
-          </View>
-        ))}
+          );
+        })}
 
         {transactions.length === 0 && (
-          <Text className="text-gray-500 text-center mt-10">No transactions yet. Complete wellness tasks to earn MindCoins!</Text>
+          <View className="bg-white/70 dark:bg-surface-dark/70 glass-panel p-8 rounded-[32px] border border-white/50 dark:border-white/5 items-center justify-center shadow-premium mt-4">
+            <Feather name="credit-card" size={32} color="#CBD5E1" className="mb-3 opacity-40" />
+            <Text className="text-gray-400 dark:text-gray-500 text-center text-sm font-semibold leading-relaxed">No transactions yet. Complete wellness routines to accumulate MindCoins!</Text>
+          </View>
         )}
 
       </ScrollView>

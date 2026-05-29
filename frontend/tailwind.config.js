@@ -6,26 +6,47 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#2DD4BF', // Mint/Teal
-          dark: '#14B8A6',
+          DEFAULT: '#10B981', // Calm Emerald
+          dark: '#047857',
+          light: '#D1FAE5',
+          muted: '#A7F3D0',
         },
         secondary: {
-          DEFAULT: '#818CF8', // Soft Lavender
-          dark: '#6366F1',
+          DEFAULT: '#84CC16', // Nature Leaf
+          dark: '#65A30D',
+          light: '#ECFCCB',
+          muted: '#D9F99D',
         },
         background: {
-          light: '#F8FAFC',
-          dark: '#0F172A',
+          light: '#F8FAF8', // Peaceful Cream Green
+          dark: '#022C22', // Deep Forest Green
         },
         surface: {
           light: '#FFFFFF',
-          dark: '#1E293B',
+          dark: '#064E3B', // Moss Surface
         },
         text: {
-          light: '#334155',
-          dark: '#F1F5F9',
+          light: '#064E3B', // Forest Text
+          dark: '#ECFCCB',
+        },
+        coin: {
+          DEFAULT: '#F59E0B', // Gold
+          light: '#FEF3C7',
+          dark: '#D97706',
+        },
+        wellness: {
+          rose: '#FDA4AF',
+          coral: '#FB7185',
+          emerald: '#34D399',
         }
       },
+      fontFamily: {
+        sans: ['"Playfair Display"', 'Outfit', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        '3xl': '24px',
+        '4xl': '32px',
+      }
     },
   },
   plugins: [],
